@@ -1,4 +1,4 @@
-# InstallerLab v5.0.0 — Refreshed Interface & Maintenance
+# InstallerLab — Windows Deployment Builder
 
 InstallerLab is a **visual Windows deployment builder** that keeps an editable **FSS** project as the source of truth.
 
@@ -13,6 +13,10 @@ Web-to-EXE guide: https://installerlab.website/web-to-exe/
 Comparison: https://installerlab.website/comparison/
 
 Releases: https://github.com/fernand21/installerlab-web/releases
+
+## InstallerLab 6.0.0 — Native MSIX & Microsoft Store
+
+InstallerLab v6 adds a native MSIX target for prepared desktop Application projects, including self-contained B4J applications, using Windows AppX Packaging without an installed Windows SDK or MakeAppx. Configure the three exact Partner Center identity values visually, generate the MSIX, and submit for Store validation. Local installation requires an appropriate trusted signature; Microsoft Store signs eligible packages following certification. The latest published binaries remain on the Download page. See the [MSIX guide](https://installerlab.website/docs/#msix-v6).
 
 ## Existing capabilities
 
@@ -39,12 +43,12 @@ Releases: https://github.com/fernand21/installerlab-web/releases
 
 ## Build-target matrix
 
-| Project type | Setup EXE | Portable | B4J Portable | MSI | Bundle | Web-to-EXE |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Application | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| Office Add-in | — | — | — | ✅ | ✅ | — |
-| QGIS Plugin | — | — | — | ✅ | ✅ | — |
-| WebToExe | ✅ | — | — | ✅ | ✅ | ✅ |
+| Project type | Setup EXE | Portable | B4J Portable | MSI | Bundle | Web-to-EXE | MSIX (v6) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Application | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| Office Add-in | — | — | — | ✅ | ✅ | — | — |
+| QGIS Plugin | — | — | — | ✅ | ✅ | — | — |
+| WebToExe | ✅ | — | — | ✅ | ✅ | ✅ | — |
 
 ## Web-to-EXE differentiation
 

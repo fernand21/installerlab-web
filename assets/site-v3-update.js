@@ -102,14 +102,14 @@
         <div class="v4-matrix-wrap">
           <div class="v4-matrix-title"><b>Comparación rápida</b><span>Fuentes oficiales revisadas en octubre de 2026.</span></div>
           <table class="v4-matrix">
-            <thead><tr><th>Capacidad</th><th class="best">InstallerLab v5.0.0</th><th>Inno Setup</th><th>WiX</th><th>Advanced Installer</th><th>NSIS</th><th>InstallShield</th></tr></thead>
+            <thead><tr><th>Capacidad</th><th class="best">InstallerLab v6</th><th>Inno Setup</th><th>WiX</th><th>Advanced Installer</th><th>NSIS</th><th>InstallShield</th></tr></thead>
             <tbody>
               <tr><td>URL/HTML → app Windows</td><td class="best">✓ Integrado</td><td>?</td><td>?</td><td>◐ Nativefier + empaquetado</td><td>?</td><td>?</td></tr>
               <tr><td>Mismo proyecto: app + EXE/MSI/Bundle</td><td class="best">✓</td><td>?</td><td>?</td><td>◐ pasos separados</td><td>?</td><td>?</td></tr>
               <tr><td>HTML local / UI offline</td><td class="best">✓</td><td>?</td><td>?</td><td>◐ flujo externo</td><td>?</td><td>?</td></tr>
               <tr><td>Ocultar/deshabilitar DOM</td><td class="best">✓ ID · clase · CSS</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
               <tr><td>Precio base</td><td class="best">Community gratis · PRO desde US$10</td><td>Gratis / OSS</td><td>OSS</td><td>Freeware + planes comerciales</td><td>Gratis / OSS</td><td>Comercial</td></tr>
-            </tbody>
+            <tr><td>MSIX nativo (v6)</td><td class="best">✓ Application</td><td>—</td><td>—</td><td>✓</td><td>—</td><td>✓</td></tr></tbody>
           </table>
         </div>
         <p class="v4-note">“?” significa que no se identificó esa función como flujo dedicado en la documentación oficial revisada; no significa que sea técnicamente imposible reproducirla con código o herramientas externas.</p>
@@ -146,14 +146,14 @@
         <div class="v4-matrix-wrap">
           <div class="v4-matrix-title"><b>Quick comparison</b><span>Official sources reviewed in October 2026.</span></div>
           <table class="v4-matrix">
-            <thead><tr><th>Capability</th><th class="best">InstallerLab v5.0.0</th><th>Inno Setup</th><th>WiX</th><th>Advanced Installer</th><th>NSIS</th><th>InstallShield</th></tr></thead>
+            <thead><tr><th>Capability</th><th class="best">InstallerLab v6</th><th>Inno Setup</th><th>WiX</th><th>Advanced Installer</th><th>NSIS</th><th>InstallShield</th></tr></thead>
             <tbody>
               <tr><td>URL/HTML → Windows app</td><td class="best">✓ Integrated</td><td>?</td><td>?</td><td>◐ Nativefier + packaging</td><td>?</td><td>?</td></tr>
               <tr><td>Same project: app + EXE/MSI/Bundle</td><td class="best">✓</td><td>?</td><td>?</td><td>◐ separate steps</td><td>?</td><td>?</td></tr>
               <tr><td>Local HTML / offline UI</td><td class="best">✓</td><td>?</td><td>?</td><td>◐ external flow</td><td>?</td><td>?</td></tr>
               <tr><td>Hide/disable DOM</td><td class="best">✓ ID · class · CSS</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
               <tr><td>Base price</td><td class="best">Community free · PRO from US$10</td><td>Free / OSS</td><td>OSS</td><td>Freeware + commercial plans</td><td>Free / OSS</td><td>Commercial</td></tr>
-            </tbody>
+            <tr><td>MSIX native (v6)</td><td class="best">✓ Application</td><td>—</td><td>—</td><td>✓</td><td>—</td><td>✓</td></tr></tbody>
           </table>
         </div>
         <p class="v4-note">“?” means the feature was not identified as a dedicated workflow in the reviewed official documentation; it does not mean an equivalent outcome is technically impossible through custom code or external tools.</p>
@@ -233,8 +233,8 @@
       section.id='home-v4-specialized';
       app.appendChild(section);
     }
-    section.innerHTML=isES()?`<div class="shell"><div class="section-head"><span class="eyebrow">ProjectTypes v5.0.0</span><h2>InstallerLab entiende qué estás distribuyendo.</h2></div><div class="grid"><article class="card">${icon}<h3>Application</h3><p>Setup EXE, Portable, B4J Portable, MSI y Bundle.</p></article><article class="card">${icon}<h3>Office Add-in</h3><p>Complementos VBA de Excel, Word y PowerPoint con MSI y Bundle.</p></article><article class="card">${icon}<h3>QGIS Plugin</h3><p>Plugins Python desde carpeta/ZIP con perfil y PluginId.</p></article><article class="card">${icon}<h3>WebToExe</h3><p>URL o HTML local → app Windows autocontenida → Web-to-EXE, Setup, MSI o Bundle.</p><a href="${url('web-to-exe/')}">Ver Web-to-EXE →</a></article></div></div>`
-      :`<div class="shell"><div class="section-head"><span class="eyebrow">v5.0.0 ProjectTypes</span><h2>InstallerLab understands what you are deploying.</h2></div><div class="grid"><article class="card">${icon}<h3>Application</h3><p>Setup EXE, Portable, B4J Portable, MSI and Bundle.</p></article><article class="card">${icon}<h3>Office Add-in</h3><p>Excel, Word and PowerPoint VBA add-ins with MSI and Bundle.</p></article><article class="card">${icon}<h3>QGIS Plugin</h3><p>Python plugins from folder/ZIP with profile and PluginId.</p></article><article class="card">${icon}<h3>WebToExe</h3><p>URL or local HTML → self-contained Windows app → Web-to-EXE, Setup, MSI or Bundle.</p><a href="${url('web-to-exe/')}">Explore Web-to-EXE →</a></article></div></div>`;
+    section.innerHTML=isES()?`<div class="shell"><div class="section-head"><span class="eyebrow">ProjectTypes v5.0.0</span><h2>InstallerLab entiende qué estás distribuyendo.</h2></div><div class="grid"><article class="card">${icon}<h3>Application</h3><p>Setup EXE, Portable, B4J Portable, MSI, Bundle y MSIX (v6).</p></article><article class="card">${icon}<h3>Office Add-in</h3><p>Complementos VBA de Excel, Word y PowerPoint con MSI y Bundle.</p></article><article class="card">${icon}<h3>QGIS Plugin</h3><p>Plugins Python desde carpeta/ZIP con perfil y PluginId.</p></article><article class="card">${icon}<h3>WebToExe</h3><p>URL o HTML local → app Windows autocontenida → Web-to-EXE, Setup, MSI o Bundle.</p><a href="${url('web-to-exe/')}">Ver Web-to-EXE →</a></article></div></div>`
+      :`<div class="shell"><div class="section-head"><span class="eyebrow">v5.0.0 ProjectTypes</span><h2>InstallerLab understands what you are deploying.</h2></div><div class="grid"><article class="card">${icon}<h3>Application</h3><p>Setup EXE, Portable, B4J Portable, MSI, Bundle and MSIX (v6).</p></article><article class="card">${icon}<h3>Office Add-in</h3><p>Excel, Word and PowerPoint VBA add-ins with MSI and Bundle.</p></article><article class="card">${icon}<h3>QGIS Plugin</h3><p>Python plugins from folder/ZIP with profile and PluginId.</p></article><article class="card">${icon}<h3>WebToExe</h3><p>URL or local HTML → self-contained Windows app → Web-to-EXE, Setup, MSI or Bundle.</p><a href="${url('web-to-exe/')}">Explore Web-to-EXE →</a></article></div></div>`;
   }
 
   function ensureFeatures(){
@@ -264,6 +264,21 @@
     }
   }
 
+  function ensureMsixV6(){
+    const page=document.body.dataset.page;
+    if(!['home','features','faq'].includes(page))return;
+    if(document.getElementById('msix-v6-card'))return;
+    const target=page==='home'?document.querySelector('.hero'):(page==='features'?document.querySelector('main.content'):document.querySelector('.faq'));
+    if(!target)return;
+    const section=document.createElement(page==='faq'?'details':'section');
+    section.id='msix-v6-card';
+    if(page==='faq'){
+      section.innerHTML=isES()?'<summary>¿Puedo crear paquetes MSIX para Microsoft Store?</summary><p>InstallerLab 6 genera MSIX nativos desde una aplicación preparada, sin instalar Windows SDK para empaquetar. El Store firma los paquetes elegibles tras certificación; las pruebas locales necesitan una firma confiable. <a href="'+url('docs/#msix-v6')+'">Guía MSIX</a>.</p>':'<summary>Can I create MSIX packages for Microsoft Store?</summary><p>InstallerLab 6 packages prepared desktop apps using native Windows MSIX packaging without an installed Windows SDK. The Store signs eligible packages after certification; local tests require a trusted signature. <a href="'+url('docs/#msix-v6')+'">MSIX guide</a>.</p>';
+      target.appendChild(section);return;
+    }
+    section.innerHTML=isES()?`<div class="shell"><div class="section-head"><span class="eyebrow">Nuevo · InstallerLab 6.0.0</span><h2>MSIX nativo: de tu aplicación a Microsoft Store.</h2><p>Empaqueta aplicaciones Windows autocontenidas, incluidas aplicaciones B4J, sin instalar SDK ni MakeAppx. Configura visualmente la identidad de Partner Center y genera el MSIX listo para validación. Descargas muestra la última versión estable publicada.</p><a class="button primary" href="${url('docs/#msix-v6')}">Guía MSIX y Microsoft Store →</a> <a class="button" href="${url('comparison/#matrix')}">Comparar formatos →</a></div></div>`:`<div class="shell"><div class="section-head"><span class="eyebrow">New · InstallerLab 6.0.0</span><h2>Native MSIX: from your desktop application to Microsoft Store.</h2><p>Package self-contained Windows applications, including B4J apps, without installing the Windows SDK or MakeAppx. Configure Partner Center identity visually and build an MSIX for validation. Downloads follows the latest published stable release.</p><a class="button primary" href="${url('docs/#msix-v6')}">MSIX & Microsoft Store guide →</a> <a class="button" href="${url('comparison/#matrix')}">Compare formats →</a></div></div>`;
+    page==='home'?target.after(section):target.prepend(section);
+  }
   function apply(){
     normalizeVisibleVersion();
     ensureCompareNav();
@@ -273,6 +288,7 @@
     ensureSpecialized();
     ensureFeatures();
     ensureFaqSupport();
+    ensureMsixV6();
   }
   function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;apply();});}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',schedule); else schedule();

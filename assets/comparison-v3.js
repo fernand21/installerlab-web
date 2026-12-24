@@ -14,13 +14,16 @@
     <a target="_blank" rel="noopener" href="https://docs.firegiant.com/wix/tools/burn/">WiX Toolset — Burn bundles</a>
     <a target="_blank" rel="noopener" href="https://www.advancedinstaller.com/create-deploy-windows-app-from-website.html">Advanced Installer — create/deploy a Windows app from a website (uses Nativefier + Advanced Installer)</a>
     <a target="_blank" rel="noopener" href="https://www.advancedinstaller.com/user-guide/qa-web-installation.html">Advanced Installer — Web Installer package</a>
+    <a target="_blank" rel="noopener" href="https://docs.advancedinstaller.com/tutorial-create-msix-package.html">Advanced Installer — Create MSIX</a>
+    <a target="_blank" rel="noopener" href="https://docs.revenera.com/installshield26helplib/helplibrary/IHelpMSIX_Projects.htm">InstallShield — MSIX projects</a>
+    <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist">Microsoft Store — MSIX readiness checklist</a>
     <a target="_blank" rel="noopener" href="https://www.advancedinstaller.com/user-guide/win-store-app-non-msix-dependencies.html">Advanced Installer — WebView2 external dependency</a>
     <a target="_blank" rel="noopener" href="https://nsis.sourceforge.io/Features">NSIS — official features</a>
     <a target="_blank" rel="noopener" href="https://docs.revenera.com/installshield/helplibrary/IWPReleaseWebType.htm">InstallShield — Web Type release panel</a>
     <a target="_blank" rel="noopener" href="https://docs.revenera.com/installshield/rn/Content/helplibrary/InstallShield_2026_R1.htm">InstallShield 2026 R1 — release notes</a>`;
 
   function spanish(){return `
-<section class="cmp3-hero"><div class="shell"><span class="cmp3-kicker">Comparativa independiente · InstallerLab v4</span><h1>InstallerLab v4 frente a Inno Setup, WiX Toolset, Advanced Installer, NSIS e InstallShield.</h1><p>Comparación centrada en lo que realmente cambia con v4: InstallerLab ya no solo empaqueta aplicaciones existentes. Puede partir de una URL o HTML local, crear la aplicación Windows basada en WebView2 y generar sus formatos de distribución desde el mismo proyecto.</p><div class="cmp3-meta"><span>InstallerLab v4.0.0</span><span>Inno Setup 7.x</span><span>WiX 7 / Burn</span><span>Advanced Installer</span><span>NSIS 3.x</span><span>InstallShield 2026</span></div></div></section>
+<section class="cmp3-hero"><div class="shell"><span class="cmp3-kicker">Comparativa independiente · InstallerLab v6</span><h1>InstallerLab v6 frente a Inno Setup, WiX Toolset, Advanced Installer, NSIS e InstallShield.</h1><p>Comparación actualizada para v6: MSIX nativo para aplicaciones de escritorio, además de Web-to-EXE y los formatos introducidos en versiones anteriores. InstallerLab ya no solo empaqueta aplicaciones existentes. Puede partir de una URL o HTML local, crear la aplicación Windows basada en WebView2 y generar sus formatos de distribución desde el mismo proyecto.</p><div class="cmp3-meta"><span>InstallerLab 6.0.0</span><span>Inno Setup 7.x</span><span>WiX 7 / Burn</span><span>Advanced Installer</span><span>NSIS 3.x</span><span>InstallShield 2026</span></div></div></section>
 <main id="main" class="cmp3-main">
 <div class="cmp3-back"><a class="button" href="${root()}docs/">← Documentación</a><a class="button primary" href="${root()}web-to-exe/">Web-to-EXE v4</a></div>
 <div class="cmp3-anchorbar"><a href="#webtoexe-difference">Diferencia v4</a><a href="#matrix">Matriz</a><a href="#specialized">ProjectTypes</a><a href="#choose">Qué elegir</a><a href="#sources">Fuentes</a></div>
@@ -39,7 +42,7 @@
 
 <section id="matrix" class="cmp3-section"><span class="cmp3-kicker">Matriz práctica v4</span><h2>Aplicación + empaquetado, no solo empaquetado.</h2>
 <div class="cmp3-legend"><span>${Y} disponible/documentado</span><span>${P} parcial, externo o depende de otra herramienta</span><span>${N} no es salida/flujo principal</span><span>${U} no identificado como función dedicada en fuentes oficiales revisadas</span></div>
-<div class="cmp3-tablewrap"><table class="cmp3-table"><thead><tr><th>Capacidad / enfoque</th><th class="cmp3-primary">InstallerLab v4</th><th>Inno Setup 7.x</th><th>WiX 7</th><th>Advanced Installer</th><th>NSIS 3.x</th><th>InstallShield 2026</th></tr></thead><tbody>
+<div class="cmp3-tablewrap"><table class="cmp3-table"><thead><tr><th>Capacidad / enfoque</th><th class="cmp3-primary">InstallerLab v6</th><th>Inno Setup 7.x</th><th>WiX 7</th><th>Advanced Installer</th><th>NSIS 3.x</th><th>InstallShield 2026</th></tr></thead><tbody>
 <tr><td><strong>Precio / licencia</strong></td><td class="cmp3-primary">${Y} Community gratis; PRO desde aporte de US$10, una máquina tras verificación</td><td>${Y} gratis / open source</td><td>${Y} toolset open source</td><td>${P} Freeware + licencias Professional / Enterprise / Architect</td><td>${Y} gratis / open source</td><td>${P} licencia comercial por suscripción; depende de edición</td></tr>
 <tr><td>Authoring visual como flujo principal</td><td class="cmp3-primary">${Y} GUI + FSS editable</td><td>${P} IDE + script ISS</td><td>${N} authoring técnico / CLI / MSBuild</td><td>${Y} suite visual</td><td>${N} script-first</td><td>${Y} suite visual</td></tr>
 <tr><td>Proyecto de texto directamente editable</td><td class="cmp3-primary">${Y} <code>.fss</code></td><td>${Y} <code>.iss</code></td><td>${Y} <code>.wxs/.wixproj</code></td><td>${P} proyecto gestionado por suite</td><td>${Y} <code>.nsi</code></td><td>${P} proyecto gestionado por suite</td></tr>
@@ -59,7 +62,7 @@
 <tr><td>Build por línea de comandos</td><td class="cmp3-primary">${Y} <code>--cli</code></td><td>${Y} ISCC</td><td>${Y} wix / MSBuild</td><td>${Y} CLI</td><td>${Y} makensis</td><td>${Y} ISCmdBld</td></tr>
 <tr><td>SBOM como función propia</td><td class="cmp3-primary">${Y} CycloneDX + SPDX</td><td>${U}</td><td>${U} en core revisado</td><td>${U}</td><td>${U}</td><td>${U}</td></tr>
 <tr><td>Firma digital / Authenticode</td><td class="cmp3-primary">${Y} SignTool</td><td>${Y}</td><td>${Y}</td><td>${Y}</td><td>${P} tooling externo habitual</td><td>${Y}</td></tr>
-<tr><td>MSIX</td><td class="cmp3-primary">${N} no en v4.0.0</td><td>${N}</td><td>${N} no es salida central del core revisado</td><td>${Y}</td><td>${N}</td><td>${Y}</td></tr>
+<tr><td>MSIX</td><td class="cmp3-primary">${Y} MSIX nativo en v6 (Application)</td><td>${N}</td><td>${N} no es salida central del core revisado</td><td>${Y}</td><td>${N}</td><td>${Y}</td></tr>
 </tbody></table></div>
 <p class="cmp3-disclaimer">* La guía oficial de Advanced Installer “How to Create and Deploy a Windows Desktop App from a Website”, publicada en agosto de 2026, indica explícitamente el uso de <strong>Nativefier</strong> para convertir el sitio en binarios Windows y luego <strong>Advanced Installer</strong> para crear el instalador. Es una solución válida, pero es un flujo de dos herramientas, no un ProjectType integrado equivalente a WebToExe.</p>
 </section>
@@ -77,7 +80,7 @@
 <div class="cmp3-choice">
 <div><b>Quiero un Setup EXE muy maduro y scriptable.</b><p>Inno Setup y NSIS siguen siendo excelentes opciones script-first.</p></div>
 <div><b>Quiero controlar MSI y Burn directamente.</b><p>WiX Toolset sigue siendo la capa técnica de referencia; InstallerLab usa WiX para MSI y Bundle.</p></div>
-<div><b>Necesito MSIX, repackaging y administración empresarial amplia.</b><p>Advanced Installer e InstallShield ofrecen suites empresariales más extensas.</p></div>
+<div><b>Necesito MSIX, repackaging y administración empresarial amplia.</b><p>Advanced Installer e InstallShield ofrecen suites empresariales más extensas. InstallerLab 6 genera MSIX desde aplicaciones preparadas, no es un repackager general. <a href="../docs/#msix-v6">Guía MSIX</a>.</p></div>
 <div><b>Quiero convertir una web en app Windows y además crear su instalador.</b><p>Este es el nuevo espacio fuerte de InstallerLab v4: el origen web y el deployment viven en el mismo proyecto.</p></div>
 </div></section>
 
@@ -87,7 +90,7 @@
 </main>`}
 
   function english(){return `
-<section class="cmp3-hero"><div class="shell"><span class="cmp3-kicker">Independent comparison · InstallerLab v4</span><h1>InstallerLab v4 compared with Inno Setup, WiX Toolset, Advanced Installer, NSIS and InstallShield.</h1><p>This comparison focuses on what materially changes in v4: InstallerLab no longer only packages an existing Windows application. It can start from a URL or local HTML, create the WebView2-based Windows desktop application and build deployment formats from the same project.</p><div class="cmp3-meta"><span>InstallerLab v4.0.0</span><span>Inno Setup 7.x</span><span>WiX 7 / Burn</span><span>Advanced Installer</span><span>NSIS 3.x</span><span>InstallShield 2026</span></div></div></section>
+<section class="cmp3-hero"><div class="shell"><span class="cmp3-kicker">Independent comparison · InstallerLab v6</span><h1>InstallerLab v6 compared with Inno Setup, WiX Toolset, Advanced Installer, NSIS and InstallShield.</h1><p>Updated for v6: native MSIX for desktop Application projects alongside Web-to-EXE and the formats introduced in prior versions. InstallerLab no longer only packages an existing Windows application. It can start from a URL or local HTML, create the WebView2-based Windows desktop application and build deployment formats from the same project.</p><div class="cmp3-meta"><span>InstallerLab 6.0.0</span><span>Inno Setup 7.x</span><span>WiX 7 / Burn</span><span>Advanced Installer</span><span>NSIS 3.x</span><span>InstallShield 2026</span></div></div></section>
 <main id="main" class="cmp3-main">
 <div class="cmp3-back"><a class="button" href="${root()}docs/">← Documentation</a><a class="button primary" href="${root()}web-to-exe/">Web-to-EXE v4</a></div>
 <div class="cmp3-anchorbar"><a href="#webtoexe-difference">v4 difference</a><a href="#matrix">Matrix</a><a href="#specialized">ProjectTypes</a><a href="#choose">What to choose</a><a href="#sources">Sources</a></div>
@@ -106,7 +109,7 @@
 
 <section id="matrix" class="cmp3-section"><span class="cmp3-kicker">Practical v4 matrix</span><h2>Application creation + packaging, not packaging alone.</h2>
 <div class="cmp3-legend"><span>${Y} available/documented</span><span>${P} partial, external or another tool is required</span><span>${N} not a primary output/workflow</span><span>${U} not identified as a dedicated feature in reviewed official sources</span></div>
-<div class="cmp3-tablewrap"><table class="cmp3-table"><thead><tr><th>Capability / approach</th><th class="cmp3-primary">InstallerLab v4</th><th>Inno Setup 7.x</th><th>WiX 7</th><th>Advanced Installer</th><th>NSIS 3.x</th><th>InstallShield 2026</th></tr></thead><tbody>
+<div class="cmp3-tablewrap"><table class="cmp3-table"><thead><tr><th>Capability / approach</th><th class="cmp3-primary">InstallerLab v6</th><th>Inno Setup 7.x</th><th>WiX 7</th><th>Advanced Installer</th><th>NSIS 3.x</th><th>InstallShield 2026</th></tr></thead><tbody>
 <tr><td><strong>Price / licensing</strong></td><td class="cmp3-primary">${Y} Community free; PRO from US$10 contribution, one machine after verification</td><td>${Y} free / open source</td><td>${Y} open source toolset</td><td>${P} Freeware tier + paid Professional / Enterprise / Architect licensing</td><td>${Y} free / open source</td><td>${P} commercial subscription licensing; edition-dependent</td></tr>
 <tr><td>Visual authoring as primary workflow</td><td class="cmp3-primary">${Y} GUI + editable FSS</td><td>${P} IDE + ISS script</td><td>${N} technical authoring / CLI / MSBuild</td><td>${Y} visual suite</td><td>${N} script-first</td><td>${Y} visual suite</td></tr>
 <tr><td>Directly editable text project</td><td class="cmp3-primary">${Y} <code>.fss</code></td><td>${Y} <code>.iss</code></td><td>${Y} <code>.wxs/.wixproj</code></td><td>${P} suite-managed project</td><td>${Y} <code>.nsi</code></td><td>${P} suite-managed project</td></tr>
@@ -126,7 +129,7 @@
 <tr><td>Command-line build</td><td class="cmp3-primary">${Y} <code>--cli</code></td><td>${Y} ISCC</td><td>${Y} wix / MSBuild</td><td>${Y} CLI</td><td>${Y} makensis</td><td>${Y} ISCmdBld</td></tr>
 <tr><td>Built-in SBOM workflow</td><td class="cmp3-primary">${Y} CycloneDX + SPDX</td><td>${U}</td><td>${U} in reviewed core docs</td><td>${U}</td><td>${U}</td><td>${U}</td></tr>
 <tr><td>Digital signing / Authenticode</td><td class="cmp3-primary">${Y} SignTool</td><td>${Y}</td><td>${Y}</td><td>${Y}</td><td>${P} typically external tooling</td><td>${Y}</td></tr>
-<tr><td>MSIX</td><td class="cmp3-primary">${N} not in v4.0.0</td><td>${N}</td><td>${N} not a core output in reviewed overview</td><td>${Y}</td><td>${N}</td><td>${Y}</td></tr>
+<tr><td>MSIX</td><td class="cmp3-primary">${Y} native MSIX in v6 (Application)</td><td>${N}</td><td>${N} not a core output in reviewed overview</td><td>${Y}</td><td>${N}</td><td>${Y}</td></tr>
 </tbody></table></div>
 <p class="cmp3-disclaimer">* Advanced Installer's official “How to Create and Deploy a Windows Desktop App from a Website” guide, published in August 2026, explicitly uses <strong>Nativefier</strong> to turn the website into Windows binaries and then <strong>Advanced Installer</strong> to build the installer. That is a valid workflow, but it is a two-tool flow rather than a built-in ProjectType equivalent to WebToExe.</p>
 </section>
@@ -144,7 +147,7 @@
 <div class="cmp3-choice">
 <div><b>I want a mature scriptable Setup EXE.</b><p>Inno Setup and NSIS remain excellent script-first choices.</p></div>
 <div><b>I want direct MSI and Burn control.</b><p>WiX Toolset remains the technical reference layer; InstallerLab uses WiX for MSI and Bundle output.</p></div>
-<div><b>I need MSIX, repackaging and a broad enterprise suite.</b><p>Advanced Installer and InstallShield provide broader enterprise packaging suites.</p></div>
+<div><b>I need MSIX, repackaging and a broad enterprise suite.</b><p>Advanced Installer and InstallShield provide broader enterprise packaging suites. InstallerLab 6 builds MSIX from prepared application folders; it is not a general repackager. <a href="../docs/#msix-v6">MSIX guide</a>.</p></div>
 <div><b>I want to turn a web app into a Windows app and also build its installer.</b><p>This is InstallerLab v4's new strong space: web source and deployment live in the same project.</p></div>
 </div></section>
 

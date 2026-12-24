@@ -18,14 +18,14 @@ const ROOT=location.pathname.includes('/docs/')?'../':'/';let lang=localStorage.
       </div>
       <div class="v4-home-mini-table-wrap">
         <table class="v4-home-mini-table">
-          <thead><tr><th>Capacidad</th><th class="best">InstallerLab v5.0.0</th><th>Inno Setup</th><th>WiX</th><th>Advanced Installer</th><th>NSIS</th><th>InstallShield</th></tr></thead>
+          <thead><tr><th>Capacidad</th><th class="best">InstallerLab v6</th><th>Inno Setup</th><th>WiX</th><th>Advanced Installer</th><th>NSIS</th><th>InstallShield</th></tr></thead>
           <tbody>
             <tr><td>URL/HTML → app Windows</td><td class="best">✓ Integrado</td><td>?</td><td>?</td><td>◐ Externo</td><td>?</td><td>?</td></tr>
             <tr><td>HTML local / UI offline</td><td class="best">✓</td><td>?</td><td>?</td><td>◐</td><td>?</td><td>?</td></tr>
             <tr><td>App + EXE/MSI/Bundle en mismo proyecto</td><td class="best">✓</td><td>?</td><td>?</td><td>◐</td><td>?</td><td>?</td></tr>
             <tr><td>Ocultar/deshabilitar DOM</td><td class="best">✓</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
             <tr><td>Precio base</td><td class="best">Gratis / PRO desde US$10</td><td>Gratis</td><td>OSS</td><td>Freeware + pago</td><td>Gratis</td><td>Comercial</td></tr>
-          </tbody>
+          <tr><td>MSIX nativo (v6)</td><td class="best">✓ Application</td><td>—</td><td>—</td><td>✓</td><td>—</td><td>✓</td></tr></tbody>
         </table>
       </div>
       <div class="v4-home-compare-actions">
@@ -53,14 +53,14 @@ const ROOT=location.pathname.includes('/docs/')?'../':'/';let lang=localStorage.
       </div>
       <div class="v4-home-mini-table-wrap">
         <table class="v4-home-mini-table">
-          <thead><tr><th>Capability</th><th class="best">InstallerLab v5.0.0</th><th>Inno Setup</th><th>WiX</th><th>Advanced Installer</th><th>NSIS</th><th>InstallShield</th></tr></thead>
+          <thead><tr><th>Capability</th><th class="best">InstallerLab v6</th><th>Inno Setup</th><th>WiX</th><th>Advanced Installer</th><th>NSIS</th><th>InstallShield</th></tr></thead>
           <tbody>
             <tr><td>URL/HTML → Windows app</td><td class="best">✓ Integrated</td><td>?</td><td>?</td><td>◐ External</td><td>?</td><td>?</td></tr>
             <tr><td>Local HTML / offline UI</td><td class="best">✓</td><td>?</td><td>?</td><td>◐</td><td>?</td><td>?</td></tr>
             <tr><td>App + EXE/MSI/Bundle in same project</td><td class="best">✓</td><td>?</td><td>?</td><td>◐</td><td>?</td><td>?</td></tr>
             <tr><td>Hide/disable DOM</td><td class="best">✓</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
             <tr><td>Base price</td><td class="best">Free / PRO from US$10</td><td>Free</td><td>OSS</td><td>Freeware + paid</td><td>Free</td><td>Commercial</td></tr>
-          </tbody>
+          <tr><td>MSIX native (v6)</td><td class="best">✓ Application</td><td>—</td><td>—</td><td>✓</td><td>—</td><td>✓</td></tr></tbody>
         </table>
       </div>
       <div class="v4-home-compare-actions">
