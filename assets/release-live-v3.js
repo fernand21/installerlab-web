@@ -62,6 +62,10 @@
     return `<article class="release-card${badge==='recommended'?' recommended':''}">${badge?`<span class="tag">${badge==='recommended'?(l==='es'?'RECOMENDADO':'RECOMMENDED'):'V3'}</span>`:''}<div class="file-type">${type}</div><h3>${title}</h3><p>${copy}</p><div class="release-meta"><span>${l==='es'?'Archivo':'File'} <strong>${esc(asset.name)}</strong></span><span>${l==='es'?'Tamaño':'Size'} <strong>${size(asset.size)}</strong></span><span>${l==='es'?'Descargas':'Downloads'} <strong>↓ ${fmt(count)}</strong></span></div><a class="release-download" href="${esc(asset.browser_download_url)}">${l==='es'?'Descargar directamente':'Direct download'} ↓</a>${digest(asset)?`<div class="release-hash" title="SHA-256">SHA-256 · ${digest(asset)}</div>`:''}</article>`;
   }
 
+  const STORE_LISTING='https://apps.microsoft.com/detail/9PDMNRGD9RBQ';
+  function storeChannel(l){
+    return '<section class="store-channel" aria-labelledby="store-channel-title" style="padding:1.25rem;margin:1rem 0;border:1px solid #b38b46;border-radius:16px;"><strong style="color:#f3bd63">'+(l==='es'?'Pr&oacute;ximamente':'Coming soon')+'</strong><h2 id="store-channel-title">Microsoft Store</h2><p>'+(l==='es'?'Pendiente de aprobaci&oacute;n. Mientras tanto, utiliza las descargas p&uacute;blicas de GitHub.':'Awaiting approval. In the meantime, use public GitHub downloads.')+'</p><a class="button" href="'+STORE_LISTING+'" target="_blank" rel="noopener">'+(l==='es'?'Ver ficha':'View listing')+'</a></section>';
+  }
   function renderDownload(releases,live){
     if(document.body.dataset.page!=='download')return;
     const main=document.querySelector('main.content'); if(!main)return;
@@ -71,7 +75,7 @@
     updateStructuredData(current,setup);
     const hero=document.querySelector('.page-hero .shell');
     if(hero)hero.innerHTML=l==='es'?`<span class="eyebrow">Descargas</span><h1>InstallerLab v${esc(v)}</h1><p>Setup EXE, Bundle, Portable EXE y MSI oficiales de la versión actual, con tamaños, SHA-256 y contadores sincronizados con GitHub Releases.</p>`:`<span class="eyebrow">Downloads</span><h1>InstallerLab v${esc(v)}</h1><p>Official current Setup EXE, Bundle, Portable EXE and MSI downloads with sizes, SHA-256 and counters synchronized with GitHub Releases.</p>`;
-    main.innerHTML=`<div class="release-live"><section class="release-hero"><div class="release-panel"><span class="release-kicker"><i></i>${l==='es'?'Versión pública actual':'Current public release'}</span><h2>${esc(current.name||current.tag_name)}</h2><p>${l==='es'?'La página toma automáticamente la última release pública estable de GitHub y muestra sus cuatro formatos oficiales.':'This page automatically follows the latest public stable GitHub release and shows its four official formats.'}</p><div class="release-links"><a class="button" href="${esc(current.html_url||RELEASES)}" target="_blank" rel="noopener">${l==='es'?`Ver v${esc(v)} en GitHub ↗`:`View v${esc(v)} on GitHub ↗`}</a><a class="button" href="${RELEASES}" target="_blank" rel="noopener">${l==='es'?'Todas las versiones ↗':'All releases ↗'}</a></div></div><aside class="release-summary"><div class="release-total">↓ ${fmt(st.total)}</div><div class="release-total-label">${l==='es'?'descargas totales de archivos oficiales':'total official asset downloads'}</div><div class="release-version-line"><span>${l==='es'?'Publicada':'Published'} <strong>${date(current.published_at)}</strong></span><span>${live?'GitHub API · live':(l==='es'?'Datos de respaldo':'fallback data')}</span></div></aside></section><section class="release-grid">
+    main.innerHTML=`<div class="release-live"><section class="release-hero"><div class="release-panel"><span class="release-kicker"><i></i>${l==='es'?'Versión pública actual':'Current public release'}</span><h2>${esc(current.name||current.tag_name)}</h2><p>${l==='es'?'La página toma automáticamente la última release pública estable de GitHub y muestra sus cuatro formatos oficiales.':'This page automatically follows the latest public stable GitHub release and shows its four official formats.'}</p><div class="release-links"><a class="button" href="${esc(current.html_url||RELEASES)}" target="_blank" rel="noopener">${l==='es'?`Ver v${esc(v)} en GitHub ↗`:`View v${esc(v)} on GitHub ↗`}</a><a class="button" href="${RELEASES}" target="_blank" rel="noopener">${l==='es'?'Todas las versiones ↗':'All releases ↗'}</a></div></div><aside class="release-summary"><div class="release-total">↓ ${fmt(st.total)}</div><div class="release-total-label">${l==='es'?'descargas totales de archivos oficiales':'total official asset downloads'}</div><div class="release-version-line"><span>${l==='es'?'Publicada':'Published'} <strong>${date(current.published_at)}</strong></span><span>${live?'GitHub API · live':(l==='es'?'Datos de respaldo':'fallback data')}</span></div></aside></section>${storeChannel(l)}<section class="release-grid">
       ${card(setup,'EXE','Setup EXE',l==='es'?'Recomendado para una instalación normal.':'Recommended for a normal installation.',st.setup,'recommended')}
       ${card(bundle,'BUNDLE','Bundle EXE',l==='es'?'Bootstrapper WiX Burn de InstallerLab.':'InstallerLab WiX Burn bootstrapper.',st.bundle,'new')}
       ${card(portable,'EXE','Portable EXE',l==='es'?'Ejecuta InstallerLab sin instalación tradicional.':'Runs InstallerLab without a traditional installation.',st.portable)}
@@ -113,6 +117,13 @@
     const primary=actions.querySelector('a.button.primary');
     if(primary&&setup){primary.href=setup.browser_download_url;primary.textContent=lang()==='es'?`Descargar v${v} →`:`Download v${v} →`;}
     updateStructuredData(current,setup);
+    let store=actions.querySelector('.home-store-link');
+    if(!store){
+      store=document.createElement('a');store.className='button home-store-link';
+      store.href=STORE_LISTING;store.target='_blank';store.rel='noopener';
+      store.textContent=lang()==='es'?'Microsoft Store \u00b7 Pr\u00f3ximamente':'Microsoft Store \u00b7 Coming soon';
+      actions.appendChild(store);
+    }
     let counter=actions.querySelector('.home-live-counter');
     if(!counter){counter=document.createElement('span');counter.className='home-live-counter';actions.appendChild(counter);}
     counter.textContent=`↓ ${fmt(st.total)} ${lang()==='es'?'descargas':'downloads'}`;
