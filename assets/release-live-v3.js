@@ -1,11 +1,7 @@
 (() => {
   const API='https://api.github.com/repos/fernand21/installerlab-web/releases?per_page=100';
   const RELEASES='https://github.com/fernand21/installerlab-web/releases';
-  const FALLBACK={tag_name:'v3.1.0',name:'InstallerLab v3.1.0 — CLI Fixes & Bundle Improvements',html_url:'https://github.com/fernand21/installerlab-web/releases/tag/v3.1.0',published_at:'2026-09-12T19:26:27Z',assets:[
-    {name:'InstallerLab-Setup.exe',size:512619520,download_count:0,digest:'sha256:83b1e2852f1a292b0790acc73d1e1f1f95a60b46107d3a60a13c4b1420405165',browser_download_url:'https://github.com/fernand21/installerlab-web/releases/download/v3.1.0/InstallerLab-Setup.exe'},
-    {name:'InstallerLab-Setup.msi',size:405644551,download_count:0,digest:'sha256:8128e9acb41bd389be4e485bf3d29b80e3790827ec2797c150550e1d81322c3b',browser_download_url:'https://github.com/fernand21/installerlab-web/releases/download/v3.1.0/InstallerLab-Setup.msi'},
-    {name:'InstallerLab_Bundle.exe',size:409016400,download_count:0,digest:'sha256:923244f5ae73d5e45b4ac71c83d8de35a0534b6d5bd3fb233f8664b87c136068',browser_download_url:'https://github.com/fernand21/installerlab-web/releases/download/v3.1.0/InstallerLab_Bundle.exe'},
-    {name:'InstallerLab_Portable.exe',size:413036032,download_count:0,digest:'sha256:dad8edb3c71cd0081d732619b881d5ead31374dc81b35f17cff8d6aa3cd97dc5',browser_download_url:'https://github.com/fernand21/installerlab-web/releases/download/v3.1.0/InstallerLab_Portable.exe'}]};
+  const FALLBACK={"tag_name":"v6.5.0","name":"InstallerLab v6.5.0 – MSIX Packaging Improvements","html_url":"https://github.com/fernand21/installerlab-web/releases/tag/v6.5.0","published_at":"2027-01-01T23:01:13Z","assets":[{"name":"InstallerLab_Bundle.exe","size":965270051,"download_count":0,"digest":"sha256:2aab39195eee640a5df778839cbc904c8231829f24f2f1c95b6d842f714d0184","browser_download_url":"https://github.com/fernand21/installerlab-web/releases/download/v6.5.0/InstallerLab_Bundle.exe"},{"name":"InstallerLab-Setup.msi","size":962096966,"download_count":0,"digest":"sha256:d4571e782255c565aaf8d55d858a8f6916d62a3a533292895210545716af9ac2","browser_download_url":"https://github.com/fernand21/installerlab-web/releases/download/v6.5.0/InstallerLab-Setup.msi"},{"name":"InstallerLab-Setup.exe","size":1073131008,"download_count":0,"digest":"sha256:9bce5184621a745c0f8cc67f04bc484fc1b606e3913aafb52795579adc7c1604","browser_download_url":"https://github.com/fernand21/installerlab-web/releases/download/v6.5.0/InstallerLab-Setup.exe"},{"name":"InstallerLab_Portable.exe","size":971812352,"download_count":0,"digest":"sha256:4e0f0768d8d191d8f8f6d0498608f225192972be64c02396a2f103d496ca4479","browser_download_url":"https://github.com/fernand21/installerlab-web/releases/download/v6.5.0/InstallerLab_Portable.exe"}]};
   let promise=null,queued=false;
   const lang=()=>((localStorage.getItem('il-lang')||'es').toLowerCase()==='en'?'en':'es');
   const fmt=n=>new Intl.NumberFormat(lang()).format(Number(n||0));
@@ -17,7 +13,7 @@
   const isMsi=a=>/\.msi$/i.test(a?.name||'');
   const isSetup=a=>/\.exe$/i.test(a?.name||'')&&!isPortable(a)&&!isBundle(a);
   const digest=a=>a?.digest?a.digest.replace(/^sha256:/i,''):'';
-  const version=r=>(r?.tag_name||'').replace(/^v/i,'')||'3.1.0';
+  const version=r=>(r?.tag_name||'').replace(/^v/i,'')||'6.5.0';
 
   function latest(releases){
     const stable=(releases||[]).filter(r=>!r.draft&&!r.prerelease);
@@ -134,3 +130,4 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
   new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
