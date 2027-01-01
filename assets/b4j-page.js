@@ -105,6 +105,7 @@
               : 'La parte izquierda describe el proyecto B4J. La derecha valida el toolchain local, la configuración, el estado del launcher y el destino antes de construir.'}</p>
           </div>
           ${dialogMock()}
+          <p><a class="button primary" href="../docs/b4j-to-store/${en ? '' : 'es.html'}">${en ? 'See the complete illustrated B4J to Microsoft Store guide' : 'Ver la guía completa de B4J a Microsoft Store con capturas reales'}</a></p>
         </section>
 
         <section class="b4j-section">
@@ -211,3 +212,4 @@
 
   new MutationObserver(schedule).observe(document.documentElement, {childList:true, subtree:true});
 })();
+
